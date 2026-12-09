@@ -50,10 +50,15 @@ if [ ! -f ".env" ]; then
   IG_USERNAME=""
   IG_PASSWORD=""
   IG_PROXY=""
+  IG_WEBHOOK_VERIFY_TOKEN=""
+  IG_APP_SECRET=""
 
   case "${IG_CHOICE:-1}" in
     2)
       IG_MODE="webhook"
+      read -rp "Введите IG_WEBHOOK_VERIFY_TOKEN (Verify Token из панели Meta): " IG_WEBHOOK_VERIFY_TOKEN
+      read -rsp "Введите IG_APP_SECRET (App Secret приложения Meta): " IG_APP_SECRET
+      echo ""
       ;;
     3)
       IG_MODE="disabled"
@@ -88,9 +93,9 @@ if [ ! -f ".env" ]; then
   [ -n "$IG_SESSION_ID" ] && set_env "IG_SESSION_ID" "$IG_SESSION_ID"
   [ -n "$IG_USERNAME" ] && set_env "IG_USERNAME" "$IG_USERNAME"
   [ -n "$IG_PASSWORD" ] && set_env "IG_PASSWORD" "$IG_PASSWORD"
-  [ -n "$IG_PROXY" ] && set_env "IG_PROXY" "$IG_PROXY"
-  [ -n "$IG_WEBHOOK_VERIFY_TOKEN" ] && set_env "IG_WEBHOOK_VERIFY_TOKEN" "$IG_WEBHOOK_VERIFY_TOKEN"
-  [ -n "$IG_APP_SECRET" ] && set_env "IG_APP_SECRET" "$IG_APP_SECRET"
+  [ -n "${IG_PROXY:-}" ] && set_env "IG_PROXY" "$IG_PROXY"
+  [ -n "${IG_WEBHOOK_VERIFY_TOKEN:-}" ] && set_env "IG_WEBHOOK_VERIFY_TOKEN" "$IG_WEBHOOK_VERIFY_TOKEN"
+  [ -n "${IG_APP_SECRET:-}" ] && set_env "IG_APP_SECRET" "$IG_APP_SECRET"
 
   echo "Файл .env создан."
 else
@@ -112,4 +117,5 @@ echo "  Перезапуск: $COMPOSE_CMD restart"
 echo "  Остановка:  $COMPOSE_CMD down"
 echo "  Управление: откройте бота в Telegram и нажмите /admin"
 echo "=================================================="
+
 
